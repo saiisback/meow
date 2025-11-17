@@ -1,5 +1,10 @@
 "use client";
 
+import { getCoParentGameContract } from "@/utils/web3";
+import { useState } from "react";
+import { GameControllerIcon, HeartIcon, StarIcon, PetIcon } from "./ui/icons";
+import Image from "next/image";
+
 interface Pet {
   tokenId: number;
   name: string;
@@ -19,9 +24,6 @@ interface HomeScreenProps {
   onSelectPet: (pet: Pet) => void;
   onRefresh: () => void;
 }
-
-import { getCoParentGameContract } from "@/utils/web3";
-import { useState } from "react";
 
 export default function HomeScreen({
   userPets,
@@ -55,67 +57,91 @@ export default function HomeScreen({
       setRegistering(null);
     }
   };
+
   return (
-    <div className="space-y-6">
-      <div className="cute-card p-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 text-6xl opacity-10 pointer-events-none">🐾</div>
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2" style={{fontFamily: 'Fredoka, cursive'}}>
-              My Pets 🐱
+    <div className="space-y-8">
+      {/* Gaming Dashboard Header */}
+      <div className="retro-panel p-8 relative overflow-hidden">
+        <div className="retro-decorations"></div>
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-8 h-8 bg-polkadot-pink border-2 border-polkadot-white animate-pulse"></div>
+            <h2 className="font-retro text-4xl font-bold text-foreground">
+              PET DASHBOARD
             </h2>
-            <p className="text-gray-600">Take care of your virtual companions together</p>
+            <div className="w-8 h-8 bg-polkadot-cyan border-2 border-polkadot-white animate-pulse"></div>
           </div>
+          <div className="w-full h-1 bg-primary opacity-60"></div>
+        </div>
+        
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+          <div className="text-center sm:text-left">
+            <h3 className="font-retro text-xl text-foreground mb-2">
+              WELCOME TO YOUR PET WORLD
+            </h3>
+            <p className="text-muted font-game">
+              CARE FOR YOUR VIRTUAL COMPANIONS WITH CO-PARENTS
+            </p>
+          </div>
+          
           <div className="flex flex-wrap gap-3">
             <button
               onClick={onRegister}
-              className="cute-button cute-success px-5 py-3 font-semibold text-sm"
+              className="retro-button btn-success px-6 py-3 font-semibold"
             >
-              <span className="mr-2">✨</span>
-              Register Pet
+              CREATE PET
             </button>
             <button
               onClick={onAddParent}
-              className="cute-button cute-info px-5 py-3 font-semibold text-sm"
+              className="retro-button btn-secondary px-6 py-3 font-semibold"
             >
-              <span className="mr-2">👥</span>
-              Add Parent
+              ADD CO-PARENT
             </button>
             <button
               onClick={onRefresh}
-              className="cute-button cute-refresh px-4 py-3 font-semibold text-sm"
+              className="retro-button btn-warning px-4 py-3 font-semibold animate-pulse"
             >
-              <span className="inline-block animate-spin mr-1">🔄</span>
+              REFRESH
             </button>
           </div>
         </div>
+      </div>
 
         {loading ? (
-          <div className="text-center py-16">
-            <div className="text-6xl mb-4 animate-bounce">🐱</div>
-            <p className="text-xl font-semibold text-gray-700" style={{fontFamily: 'Fredoka, cursive'}}>
-              Loading your pets...
-            </p>
-            <div className="mt-4 flex justify-center gap-1">
-              <div className="w-2 h-2 bg-pink-400 rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-              <div className="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-            </div>
+          <div className="retro-panel p-12">
+            <div className="text-center">
+              <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-polkadot-pink to-polkadot-violet border-4 border-polkadot-white flex items-center justify-center animate-retro-float">
+                <span className="font-retro text-2xl text-white">LOAD</span>
+              </div>
+              <h3 className="font-retro text-2xl text-foreground mb-4">
+                LOADING YOUR PETS...
+              </h3>
+              <p className="text-muted font-game mb-6">
+                GATHERING YOUR COMPANIONS FROM THE BLOCKCHAIN
+              </p>
+              <div className="flex justify-center gap-2">
+                <div className="w-4 h-4 bg-polkadot-pink animate-bounce"></div>
+                <div className="w-4 h-4 bg-polkadot-lime animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                <div className="w-4 h-4 bg-polkadot-cyan animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              </div>
+            </div>          
           </div>
         ) : unregisteredNFTs.length > 0 ? (
-          <div className="mb-8 p-6 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-2xl">
-            <h3 className="text-xl font-bold text-orange-800 mb-3" style={{fontFamily: 'Fredoka, cursive'}}>
-              🎉 Unregistered Pets Found!
+          <div className="mb-8 p-6 bg-polkadot-lime border-4 border-polkadot-black">
+            <h3 className="text-xl font-bold text-polkadot-black mb-3 font-retro">
+              UNREGISTERED PETS FOUND!
             </h3>
-            <p className="text-orange-700 mb-4">You have pets that aren't registered for co-parenting yet:</p>
+            <p className="text-polkadot-black mb-4 font-game">YOU HAVE PETS THAT AREN&apos;T REGISTERED FOR CO-PARENTING YET:</p>
             <div className="space-y-3">
               {unregisteredNFTs.map((nft) => (
-                <div key={nft.tokenId} className="flex items-center justify-between bg-white p-4 rounded-xl border border-orange-200">
+                <div key={nft.tokenId} className="flex items-center justify-between bg-storm-700 p-4 border-2 border-polkadot-white">
                   <div className="flex items-center gap-3">
-                    <div className="text-2xl">🐱</div>
+                    <div className="w-8 h-8 bg-polkadot-pink border-2 border-polkadot-white flex items-center justify-center">
+                      <span className="font-retro text-xs text-white">PET</span>
+                    </div>
                     <div>
-                      <div className="font-semibold text-gray-800">{nft.name}</div>
-                      <div className="text-sm text-gray-600">Token ID: {nft.tokenId}</div>
+                      <div className="font-retro text-foreground">{nft.name.toUpperCase()}</div>
+                      <div className="text-sm text-muted font-game">TOKEN ID: {nft.tokenId}</div>
                     </div>
                   </div>
                   <button
@@ -124,9 +150,9 @@ export default function HomeScreen({
                       if (coParent) handleQuickRegister(nft.tokenId, coParent);
                     }}
                     disabled={registering === nft.tokenId}
-                    className="cute-button polkadot-primary px-4 py-2 text-sm font-semibold disabled:opacity-50"
+                    className="retro-button btn-primary px-4 py-2 text-sm font-semibold disabled:opacity-50"
                   >
-                    {registering === nft.tokenId ? "Registering..." : "Register Now! 💝"}
+                    {registering === nft.tokenId ? "REGISTERING..." : "REGISTER NOW"}
                   </button>
                 </div>
               ))}
@@ -135,62 +161,113 @@ export default function HomeScreen({
         ) : null}
 
         {userPets.length === 0 && unregisteredNFTs.length === 0 && !loading ? (
-          <div className="text-center py-16">
-            <div className="text-8xl mb-6 opacity-50">🐾</div>
-            <h3 className="text-2xl font-bold text-gray-700 mb-3" style={{fontFamily: 'Fredoka, cursive'}}>
-              No pets yet!
-            </h3>
-            <p className="text-gray-600 mb-6 text-lg">
-              Register your first pet to start your co-parenting journey
-            </p>
-            <button
-              onClick={onRegister}
-              className="cute-button polkadot-primary px-8 py-4 text-lg font-bold"
-            >
-              <span className="mr-2">✨</span>
-              Create Your First Pet
-            </button>
+          <div className="retro-panel p-16">
+            <div className="text-center">
+              <div className="w-32 h-32 mx-auto mb-8 bg-gradient-to-br from-polkadot-violet to-polkadot-pink border-4 border-polkadot-white flex items-center justify-center animate-retro-float">
+                <span className="font-retro text-3xl text-white">NEW</span>
+              </div>
+              <h3 className="font-retro text-3xl text-foreground mb-4">
+                YOUR PET JOURNEY BEGINS HERE
+              </h3>
+              <p className="text-muted font-game text-lg mb-8 max-w-md mx-auto leading-relaxed">
+                CREATE YOUR FIRST VIRTUAL PET AND INVITE A CO-PARENT TO SHARE THE JOY OF CARING FOR YOUR DIGITAL COMPANION
+              </p>
+              <button
+                onClick={onRegister}
+                className="retro-button btn-primary px-12 py-4 text-xl font-bold animate-neon"
+              >
+                CREATE YOUR FIRST PET
+              </button>
+              <p className="text-sm text-muted mt-6 font-game">
+                FREE TO CREATE • SHARE WITH FRIENDS • PLAY TOGETHER
+              </p>
+            </div>
           </div>
         ) : userPets.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
             {userPets.map((pet) => (
-              <div
-                key={pet.tokenId}
-                onClick={() => onSelectPet(pet)}
-                className="pet-card p-6 cursor-pointer relative"
-              >
-                <div className="text-center">
-                  <div className="text-7xl mb-4 hover:animate-bounce transition-all duration-300">🐱</div>
-                  <h3 className="text-2xl font-bold text-gray-800 mb-3" style={{fontFamily: 'Fredoka, cursive'}}>
-                    {pet.name}
-                  </h3>
-                  
-                  <div className="mb-4">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm font-semibold text-gray-700">Happiness</span>
-                      <span className="text-lg font-bold text-gray-900">{pet.happiness}%</span>
+              <div key={pet.tokenId} className="pet-card p-8 cursor-pointer group transition-all duration-300">
+                <div onClick={() => onSelectPet(pet)} className="text-center">
+                  {/* Premium Pet Avatar */}
+                  <div className="relative mb-6">
+                    <div className="w-20 h-20 mx-auto bg-storm-700 border-4 border-polkadot-white flex items-center justify-center animate-retro-float group-hover:animate-glitch overflow-hidden">
+                      <Image
+                        src={
+                          pet.happiness >= 80 ? "/CatPackPaid/Sprites/Classical/Individual/Idle.png" :
+                          pet.happiness >= 60 ? "/CatPackPaid/Sprites/Classical/Individual/Idle2.png" :
+                          pet.happiness >= 40 ? "/CatPackPaid/Sprites/Classical/Individual/Waiting.png" :
+                          pet.happiness >= 20 ? "/CatPackPaid/Sprites/Classical/Individual/Sad.png" :
+                          "/CatPackPaid/Sprites/Classical/Individual/Cry.png"
+                        }
+                        alt={pet.name}
+                        width={60}
+                        height={60}
+                        style={{ imageRendering: 'pixelated' }}
+                        className="scale-125"
+                      />
                     </div>
-                    <div className="happiness-bar h-4 relative">
-                      <div
-                        className="happiness-fill h-full"
-                        style={{ width: `${pet.happiness}%` }}
-                      ></div>
-                    </div>
-                    <div className="mt-2 text-center">
+                    <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full animate-pulse">
                       {pet.happiness >= 80 ? (
-                        <span className="text-green-600 font-semibold">😸 Very Happy!</span>
+                        <div className="w-full h-full bg-polkadot-lime border-2 border-polkadot-black"></div>
                       ) : pet.happiness >= 50 ? (
-                        <span className="text-yellow-600 font-semibold">😊 Happy</span>
+                        <div className="w-full h-full bg-polkadot-cyan border-2 border-polkadot-black"></div>
                       ) : pet.happiness >= 20 ? (
-                        <span className="text-orange-600 font-semibold">😐 Okay</span>
+                        <div className="w-full h-full bg-warning border-2 border-polkadot-black"></div>
                       ) : (
-                        <span className="text-red-600 font-semibold">😿 Needs Love</span>
+                        <div className="w-full h-full bg-polkadot-pink border-2 border-polkadot-black"></div>
                       )}
                     </div>
                   </div>
                   
-                  <div className="polkadot-badge">
-                    ID: {pet.tokenId} 🏷️
+                  {/* Pet Name */}
+                  <h3 className="font-retro text-2xl font-bold text-foreground mb-4">
+                    {pet.name.toUpperCase()}
+                  </h3>
+                  
+                  {/* Happiness Display */}
+                  <div className="mb-6">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="font-game text-sm font-semibold text-foreground">HAPPINESS</span>
+                      <span className="font-retro text-xl font-bold text-primary">{pet.happiness}%</span>
+                    </div>
+                    
+                    <div className="retro-progress mb-3">
+                      <div
+                        className="retro-progress-fill transition-all duration-1000"
+                        style={{ width: `${pet.happiness}%` }}
+                      ></div>
+                    </div>
+                    
+                    <div className="text-center">
+                      {pet.happiness >= 80 ? (
+                        <span className="text-success font-game font-semibold">ABSOLUTELY DELIGHTED</span>
+                      ) : pet.happiness >= 50 ? (
+                        <span className="text-accent font-game font-semibold">VERY HAPPY</span>
+                      ) : pet.happiness >= 20 ? (
+                        <span className="text-warning font-game font-semibold">CONTENT</span>
+                      ) : (
+                        <span className="text-destructive font-game font-semibold">NEEDS LOVE</span>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {/* Pet Info */}
+                  <div className="space-y-3">
+                    <div className="retro-badge">
+                      TOKEN ID: {pet.tokenId}
+                    </div>
+                    
+                    <div className="text-xs text-muted font-game">
+                      <div>CO-PARENTS: {pet.parent2 !== "0x0000000000000000000000000000000000000000" ? "2" : "1"}</div>
+                      <div>LAST ACTIVITY: {new Date(Math.max(pet.lastFed, pet.lastLoved) * 1000).toLocaleDateString()}</div>
+                    </div>
+                  </div>
+                  
+                  {/* Action Hint */}
+                  <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <p className="text-sm text-primary font-game font-semibold">
+                      CLICK TO INTERACT
+                    </p>
                   </div>
                 </div>
               </div>
@@ -198,6 +275,6 @@ export default function HomeScreen({
           </div>
         ) : null}
       </div>
-    </div>
+    
   );
 }

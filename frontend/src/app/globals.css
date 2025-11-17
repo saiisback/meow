@@ -2,16 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700;800;900&display=swap');
 
+/* Retro Gaming Polkadot Design System */
 :root {
-  --polkadot-pink: #E6007A;
-  --polkadot-purple: #552BBF;
-  --polkadot-gray: #6D6D6D;
-  --polkadot-light-gray: #F5F5F5;
-  --polkadot-dark: #1A1A1A;
-  --accent-pink: #FFE8F1;
-  --soft-pink: #FFF0F7;
+  /* Official Polkadot Colors */
+  --polkadot-pink: #FF2670;
+  --polkadot-black: #000000;
+  --polkadot-white: #FFFFFF;
+  --polkadot-lime: #E4FF07;
+  --polkadot-cyan: #07FFFF;
+  --polkadot-violet: #7916F3;
+  --storm-200: #DCE2E9;
+  --storm-400: #AEB7CB;
+  --storm-700: #6E7391;
+  
+  /* Design System Mapping */
+  --background: var(--polkadot-black);
+  --foreground: var(--polkadot-white);
+  --card: var(--storm-700);
+  --card-foreground: var(--polkadot-white);
+  
+  /* Primary Actions */
+  --primary: var(--polkadot-pink);
+  --primary-foreground: var(--polkadot-white);
+  --secondary: var(--polkadot-violet);
+  --secondary-foreground: var(--polkadot-white);
+  
+  /* Accent Colors */
+  --accent: var(--polkadot-lime);
+  --accent-foreground: var(--polkadot-black);
+  --success: var(--polkadot-cyan);
+  --success-foreground: var(--polkadot-black);
+  
+  /* Supporting Elements */
+  --muted: var(--storm-400);
+  --muted-foreground: var(--polkadot-black);
+  --border: var(--polkadot-pink);
+  --input: var(--storm-200);
+  --ring: var(--polkadot-lime);
+  
+  /* System Colors */
+  --destructive: var(--polkadot-pink);
+  --destructive-foreground: var(--polkadot-white);
+  --warning: var(--polkadot-lime);
+  --warning-foreground: var(--polkadot-black);
+  
+  --radius: 0;
 }
 
 * {
@@ -19,11 +56,335 @@
 }
 
 body {
-  font-family: 'Nunito', sans-serif;
-  background: #FFFFFF;
+  font-family: 'Unbounded', monospace;
+  background: var(--background);
   min-height: 100vh;
-  color: #1A1A1A;
+  color: var(--foreground);
   overflow-x: hidden;
+  font-weight: 400;
+}
+
+/* Retro Gaming Pixel Grid */
+.pixel-grid {
+  background-image: 
+    linear-gradient(90deg, var(--polkadot-pink) 1px, transparent 1px),
+    linear-gradient(var(--polkadot-pink) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 0;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 20px 20px, 20px 20px; }
+}
+
+/* Retro Gaming Panel */
+.retro-panel {
+  background: var(--card);
+  border: 4px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 
+    8px 8px 0 var(--polkadot-violet),
+    12px 12px 0 var(--storm-700);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.retro-panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 
+    10px 10px 0 var(--polkadot-violet),
+    14px 14px 0 var(--storm-700);
+}
+
+.retro-panel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--polkadot-lime);
+  opacity: 0.8;
+}
+
+/* Retro Gaming Button */
+.retro-button {
+  font-family: 'Unbounded', monospace;
+  font-weight: 600;
+  border: 3px solid var(--polkadot-black);
+  border-radius: var(--radius);
+  transition: all 0.1s ease;
+  position: relative;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.875rem;
+  box-shadow: 4px 4px 0 var(--polkadot-black);
+}
+
+.retro-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--polkadot-black);
+}
+
+.retro-button:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--polkadot-black);
+}
+
+/* Retro Gaming Progress Bar */
+.retro-progress {
+  background: var(--polkadot-black);
+  border: 3px solid var(--polkadot-white);
+  border-radius: var(--radius);
+  height: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.retro-progress-fill {
+  background: linear-gradient(90deg, var(--polkadot-pink) 0%, var(--polkadot-violet) 100%);
+  height: 100%;
+  border-radius: 0;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  animation: progressPulse 2s infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.retro-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: var(--polkadot-white);
+  opacity: 0.6;
+}
+
+/* Font Classes */
+.font-retro {
+  font-family: 'Unbounded', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.font-game {
+  font-family: 'Unbounded', monospace;
+  font-weight: 400;
+}
+
+/* Gaming Pet Card */
+.pet-card {
+  background: var(--card);
+  border: 4px solid var(--polkadot-cyan);
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--polkadot-violet);
+}
+
+.pet-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--polkadot-violet);
+  border-color: var(--polkadot-lime);
+}
+
+.pet-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 38, 112, 0.1) 2px,
+    rgba(255, 38, 112, 0.1) 4px
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pet-card:hover::before {
+  opacity: 1;
+  animation: scanlines 2s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Happiness Bar Animations */
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.7; transform: translateY(-50%) scale(1.2); }
+}
+
+/* Gaming Input Styles */
+.retro-input {
+  border: 3px solid var(--polkadot-white);
+  border-radius: var(--radius);
+  background: var(--input);
+  transition: all 0.2s ease;
+  font-family: 'Unbounded', monospace;
+  font-weight: 400;
+  box-shadow: 3px 3px 0 var(--polkadot-black);
+}
+
+.retro-input:focus {
+  outline: none;
+  border-color: var(--polkadot-lime);
+  box-shadow: 3px 3px 0 var(--polkadot-black), 0 0 0 2px var(--polkadot-lime);
+  background: var(--polkadot-white);
+}
+
+.retro-select {
+  border: 3px solid var(--polkadot-white);
+  border-radius: var(--radius);
+  background: var(--input);
+  font-family: 'Unbounded', monospace;
+  font-weight: 400;
+  box-shadow: 3px 3px 0 var(--polkadot-black);
+}
+
+.retro-select:focus {
+  outline: none;
+  border-color: var(--polkadot-lime);
+  box-shadow: 3px 3px 0 var(--polkadot-black), 0 0 0 2px var(--polkadot-lime);
+}
+
+/* Gaming Badge Styles */
+.retro-badge {
+  background: var(--polkadot-lime);
+  color: var(--polkadot-black);
+  border: 2px solid var(--polkadot-black);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Unbounded', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  box-shadow: 2px 2px 0 var(--polkadot-black);
+}
+
+/* Gaming Button Variants */
+.btn-primary {
+  background: var(--polkadot-pink);
+  color: var(--polkadot-white);
+}
+
+.btn-secondary {
+  background: var(--polkadot-violet);
+  color: var(--polkadot-white);
+}
+
+.btn-success {
+  background: var(--polkadot-cyan);
+  color: var(--polkadot-black);
+}
+
+.btn-warning {
+  background: var(--polkadot-lime);
+  color: var(--polkadot-black);
+}
+
+.btn-muted {
+  background: var(--storm-400);
+  color: var(--polkadot-black);
+}
+
+/* Gaming Animations */
+@keyframes retroFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(1deg); }
+  75% { transform: translateY(-2px) rotate(-1deg); }
+}
+
+.animate-retro-float {
+  animation: retroFloat 4s ease-in-out infinite;
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+
+.animate-glitch {
+  animation: glitch 0.3s ease-in-out infinite;
+}
+
+@keyframes neonGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 5px var(--polkadot-lime),
+      0 0 10px var(--polkadot-lime),
+      0 0 15px var(--polkadot-lime);
+  }
+  50% { 
+    box-shadow: 
+      0 0 10px var(--polkadot-lime),
+      0 0 20px var(--polkadot-lime),
+      0 0 30px var(--polkadot-lime);
+  }
+}
+
+.animate-neon {
+  animation: neonGlow 2s ease-in-out infinite;
+}
+
+/* Retro Decorative Elements */
+.retro-decorations {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.retro-decorations::before,
+.retro-decorations::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--polkadot-lime);
+  border-radius: 50%;
+  animation: retroPulse 3s infinite ease-in-out;
+}
+
+.retro-decorations::after {
+  background: var(--polkadot-cyan);
+  animation-delay: 1.5s;
+  left: 20px;
+}
+
+@keyframes retroPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
 
 .polkadot-dots::before {

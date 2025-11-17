@@ -1,16 +1,18 @@
-# DotMeow - Co-Parent Pet Game
+# MEOW - Retro Gaming Co-Parent Pet App
 
-A co-parenting game built on Moonbase Alpha where two parents can care for a virtual pet NFT together. Features a clean, professional design following Polkadot's design principles.
+An epic retro gaming co-parenting experience built on Moonbase Alpha where friends can care for adorable virtual pet NFTs together. Features stunning official Polkadot colors and the Unbounded font for maximum gaming aesthetics.
 
-## Features
+## ⚡ Features
 
-- 🎨 **Clean UI Design**: Professional interface following [Polkadot's Unbounded design system](https://unbounded.polkadot.network/)
-- 🐱 **NFT Pet Creation**: ERC-721 based virtual pets with custom names
-- 👥 **Co-parent System**: Share pet ownership and responsibilities  
-- 💝 **Pet Interactions**: Feed pets and show love with cooldown timers
-- 😊 **Happiness Tracking**: Visual progress bars with real-time updates
-- 🔐 **MetaMask Integration**: Seamless wallet connection and network switching
+- 🎮 **Retro Gaming Design**: Black background with official Polkadot colors (Pink #FF2670, Lime #E4FF07, Cyan #07FFFF, Violet #7916F3)
+- 🐱 **Animated Pet Room**: Interactive cat sprites with eating, loving, idle, and box animations using premium GIF assets
+- 👥 **Co-parent System**: Share pet ownership and responsibilities with friends
+- ⚡ **Gaming Pet Interactions**: Feed pets and show love with retro-style cooldown timers and neon effects
+- 📊 **Pixel-Perfect Progress Bars**: Retro gaming happiness tracking with pulse animations
+- 🎯 **Action History Log**: Real-time activity tracking with gaming-style UI elements  
+- 🔗 **MetaMask Integration**: Seamless wallet connection with retro button styling
 - 🌙 **Moonbase Alpha**: Built on Polkadot's Ethereum-compatible testnet
+- 🏆 **Gaming UI Elements**: Retro panels, neon glows, scanlines, and pixel-perfect borders
 
 ## Contracts
 
@@ -52,10 +54,23 @@ Add Moonbase Alpha to MetaMask:
 - **Co-parenting**: Both parents can interact with pets
 - **Happiness**: Visual progress bar (0-100%)
 
-## Tech Stack
+## 🎨 Design Inspiration
 
-- **Frontend**: Next.js + TypeScript + Tailwind CSS
-- **Design**: Clean white background with strategic Polkadot pink accents
+The UI is inspired by **retro gaming aesthetics** with the **official Polkadot color palette** using the beautiful **Unbounded font**. The design features:
+
+- **Authentic Gaming Aesthetic**: Sharp borders, neon glows, scanlines, and pixel-perfect elements
+- **Premium Cat Assets**: High-quality GIF animations (idle, eating, love, box states) with pixelated rendering
+- **Gaming Animations**: Glitch effects, retro floating, neon pulsing, and grid patterns
+- **Official Polkadot Colors**: Black backgrounds with strategic use of Pink, Lime, Cyan, and Violet accents
+- **Unbounded Typography**: Google Fonts Unbounded for that perfect retro-futuristic gaming feel
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 14 + TypeScript + Tailwind CSS
+- **Design System**: Custom retro gaming components with official Polkadot color theming  
+- **Typography**: Google Fonts Unbounded for retro-futuristic gaming aesthetics
+- **Asset Management**: Premium cat GIF sprites with pixel-perfect rendering
+- **Animations**: CSS gaming effects (glitch, neon glow, scanlines, retro float)
 - **Blockchain**: Moonbase Alpha (Ethereum-compatible Polkadot parachain)
-- **Wallet**: MetaMask integration with automatic network switching
-- **Contracts**: Solidity smart contracts (PetNFT + CoParentGame)
+- **Wallet**: MetaMask integration with retro-styled connection interface
+- **Contracts**: Solidity smart contracts (PetNFT + CoParentGame) with gaming mechanics

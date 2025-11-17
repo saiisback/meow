@@ -7,6 +7,7 @@ import HomeScreen from "@/components/HomeScreen";
 import RegisterScreen from "@/components/RegisterScreen";
 import AddParentScreen from "@/components/AddParentScreen";
 import PetInteractionScreen from "@/components/PetInteractionScreen";
+import Image from "next/image";
 
 interface Pet {
   tokenId: number;
@@ -91,39 +92,69 @@ export default function Home() {
 
   if (!account) {
     return (
-      <div className="min-h-screen flex items-center justify-center polkadot-dots relative">
-        <div className="cute-card p-10 max-w-md w-full mx-4 relative z-10">
+      <div className="min-h-screen pixel-grid flex items-center justify-center relative">
+        <div className="retro-panel p-12 max-w-lg w-full mx-4 relative z-10">
+          <div className="retro-decorations"></div>
           <div className="text-center">
-            <div className="text-7xl mb-4 animate-bounce">🐱</div>
-            <h1 className="text-5xl font-bold mb-3 text-gray-900" style={{fontFamily: 'Fredoka, cursive'}}>
-              DotMeow
+            <div className="relative mb-8">
+              <div className="w-32 h-32 mx-auto mb-6 bg-storm-700 rounded-full border-4 border-polkadot-white flex items-center justify-center animate-retro-float overflow-hidden">
+                <Image
+                  src="/CatPackPaid/Sprites/Classical/Individual/Idle.png"
+                  alt="Welcome Cat"
+                  width={100}
+                  height={100}
+                  style={{ imageRendering: 'pixelated' }}
+                  className="scale-150"
+                />
+              </div>
+            </div>
+            
+            <h1 className="font-retro text-6xl font-bold mb-6 text-foreground animate-neon">
+              MEOW
             </h1>
-            <div className="polkadot-badge mb-4">Powered by Polkadot 🔴</div>
-            <p className="text-gray-600 mb-8 text-lg">
-              Co-parent your adorable virtual pets on Moonbase Alpha 🌙
+            
+            <div className="retro-badge mb-8 text-sm animate-pulse">
+              POWERED BY POLKADOT
+            </div>
+            
+            <p className="text-muted mb-8 text-lg font-game leading-relaxed">
+              Co-parent your virtual pets with friends on Moonbase Alpha! 
+              Create, feed, love, and play together in this retro pet universe.
             </p>
+            
             <button
               onClick={connect}
               disabled={isConnecting}
-              className="w-full cute-button polkadot-primary py-4 px-6 text-lg font-bold disabled:opacity-50 relative overflow-hidden"
+              className="retro-button btn-primary w-full py-4 px-8 text-lg font-bold disabled:opacity-50 mb-6"
             >
-              <span className="relative z-10">
-                {isConnecting ? (
-                  <>
-                    <span className="inline-block animate-spin mr-2">🔄</span>
-                    Connecting...
-                  </>
-                ) : (
-                  <>
-                    <span className="mr-2">🦊</span>
-                    Connect MetaMask
-                  </>
-                )}
-              </span>
+              {isConnecting ? (
+                <>
+                  <span className="inline-block animate-glitch mr-3">CONN</span>
+                  CONNECTING TO WALLET...
+                </>
+              ) : (
+                <>
+                  CONNECT METAMASK
+                </>
+              )}
             </button>
-            <p className="text-sm text-gray-500 mt-4">
-              Make sure you're on Moonbase Alpha testnet! 🌙
-            </p>
+            
+            <div className="text-center">
+              <p className="text-sm text-muted font-game">
+                Make sure you&apos;re on <strong>MOONBASE ALPHA</strong> testnet
+              </p>
+              <p className="text-xs text-muted mt-2 font-game">
+                Need testnet tokens? Get them from the{' '}
+                <a 
+                  href="https://apps.moonbeam.network/moonbase-alpha/faucet/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline font-bold"
+                >
+                  FAUCET
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -131,24 +162,37 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen polkadot-dots relative">
+    <div className="min-h-screen pixel-grid">
       <div className="container mx-auto px-4 py-6">
-        <div className="cute-card p-6 mb-6 relative overflow-hidden">
-          <div className="floating-hearts"></div>
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-4">
-              <div className="text-4xl animate-pulse">🐱</div>
-              <div>
-                <h1 className="text-4xl font-bold text-gray-900" style={{fontFamily: 'Fredoka, cursive'}}>
-                  DotMeow
+        {/* Retro Gaming Header */}
+        <div className="retro-panel p-6 mb-8 relative overflow-hidden">
+          <div className="retro-decorations"></div>
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-6">
+              <div className="w-16 h-16 bg-storm-700 border-4 border-polkadot-white flex items-center justify-center animate-retro-float overflow-hidden">
+                <Image
+                  src="/CatPackPaid/Sprites/Classical/Individual/Dance.png"
+                  alt="Header Cat"
+                  width={48}
+                  height={48}
+                  style={{ imageRendering: 'pixelated' }}
+                  className="scale-125"
+                />
+              </div>
+              <div className="text-center sm:text-left">
+                <h1 className="font-retro text-4xl font-bold text-foreground mb-2">
+                  MEOW
                 </h1>
-                <div className="polkadot-badge text-xs">Moonbase Alpha 🌙</div>
+                <div className="retro-badge text-xs">MOONBASE ALPHA</div>
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-sm text-gray-600 font-medium">Connected Wallet</div>
-              <div className="text-sm font-mono bg-gray-100 px-3 py-1 rounded-lg border">
-                {account.slice(0, 6)}...{account.slice(-4)}
+            
+            <div className="text-center sm:text-right">
+              <div className="text-sm text-muted font-game mb-2">CONNECTED WALLET</div>
+              <div className="retro-panel px-4 py-2 inline-block">
+                <div className="font-game text-sm text-foreground">
+                  {account.slice(0, 8)}...{account.slice(-6)}
+                </div>
               </div>
             </div>
           </div>
@@ -209,3 +253,4 @@ export default function Home() {
     </div>
   );
 }
+

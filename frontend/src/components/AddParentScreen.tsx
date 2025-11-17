@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getCoParentGameContract } from "@/utils/web3";
+import Image from "next/image";
 
 interface Pet {
   tokenId: number;
@@ -59,102 +60,122 @@ export default function AddParentScreen({ userPets, onBack, onSuccess }: AddPare
   );
 
   return (
-    <div className="cute-card p-8 max-w-lg mx-auto relative overflow-hidden">
-      <div className="absolute top-4 right-4 text-4xl opacity-20">👥</div>
-      
-      <div className="text-center mb-6">
-        <div className="text-6xl mb-4 animate-bounce">👨‍👩‍👧‍👦</div>
-        <h2 className="text-3xl font-bold text-gray-900 mb-2" style={{fontFamily: 'Fredoka, cursive'}}>
-          Add Co-Parent
-        </h2>
-        <p className="text-gray-600">Expand your pet family circle</p>
-      </div>
+    <div className="min-h-screen pixel-grid flex items-center justify-center py-8">
+      <div className="retro-panel p-10 max-w-lg w-full mx-4 relative overflow-hidden">
+        <div className="retro-decorations"></div>
+        
+        <div className="text-center mb-8">
+          <div className="relative mb-6">
+            <div className="w-24 h-24 mx-auto mb-6 bg-storm-700 border-4 border-polkadot-white flex items-center justify-center animate-retro-float overflow-hidden">
+              <Image
+                src="/CatPackPaid/Sprites/Classical/Individual/Waiting.png"
+                alt="Add Parent"
+                width={70}
+                height={70}
+                style={{ imageRendering: 'pixelated' }}
+                className="scale-125"
+              />
+            </div>
+          </div>
+          <h2 className="font-retro text-4xl font-bold text-foreground mb-3">
+            ADD CO-PARENT
+          </h2>
+          <p className="text-muted font-game text-lg">
+            INVITE SOMEONE SPECIAL TO HELP CARE FOR YOUR PET TOGETHER!
+          </p>
+        </div>
       
       <form onSubmit={handleAddParent} className="space-y-6">
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            🐱 Select Pet
+          <label className="block text-sm font-bold text-foreground mb-2 font-retro">
+            SELECT PET
           </label>
           <select
             value={selectedPet}
             onChange={(e) => setSelectedPet(e.target.value)}
-            className="w-full px-4 py-3 cute-select font-medium"
+            className="w-full px-4 py-3 retro-select font-medium"
             required
           >
-            <option value="">Choose your adorable pet...</option>
+            <option value="">CHOOSE YOUR PET...</option>
             {petsWithoutSecondParent.map((pet) => (
               <option key={pet.tokenId} value={pet.tokenId}>
-                🐾 {pet.name} (ID: {pet.tokenId}) - Happiness: {pet.happiness}%
+                {pet.name.toUpperCase()} (ID: {pet.tokenId}) - HAPPINESS: {pet.happiness}%
               </option>
             ))}
           </select>
           {petsWithoutSecondParent.length === 0 ? (
-            <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <p className="text-sm text-yellow-700 font-medium">
-                🎉 All your pets already have co-parents! Great job!
+            <div className="mt-2 p-3 bg-polkadot-lime border-2 border-polkadot-black">
+              <p className="text-sm text-polkadot-black font-game font-bold">
+                ALL YOUR PETS ALREADY HAVE CO-PARENTS! GREAT JOB!
               </p>
             </div>
           ) : (
-            <p className="text-xs text-gray-500 mt-1">
-              Select which pet needs a new co-parent! 🏷️
+            <p className="text-xs text-muted mt-1 font-game">
+              SELECT WHICH PET NEEDS A NEW CO-PARENT!
             </p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            🤝 New Co-Parent Wallet Address
+          <label className="block text-sm font-bold text-foreground mb-2 font-retro">
+            NEW CO-PARENT WALLET ADDRESS
           </label>
           <input
             type="text"
             value={newParentAddress}
             onChange={(e) => setNewParentAddress(e.target.value)}
-            className="w-full px-4 py-3 cute-input font-mono text-sm"
-            placeholder="0x..."
+            className="w-full px-4 py-3 retro-input font-game text-sm"
+            placeholder="0X..."
             required
           />
-          <p className="text-xs text-gray-500 mt-1">
-            They'll be able to care for your pet together with you
+          <p className="text-xs text-muted mt-1 font-game">
+            THEY&apos;LL BE ABLE TO CARE FOR YOUR PET TOGETHER WITH YOU
           </p>
         </div>
 
         {error && (
-          <div className="bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-2xl">
-            <div className="flex items-center gap-2">
-              <span>❌</span>
-              <span className="font-medium">{error}</span>
+          <div className="retro-panel p-4 bg-polkadot-pink border-4 border-polkadot-white">
+            <div className="flex items-center gap-2 text-white">
+              <div className="w-4 h-4 bg-white"></div>
+              <span className="font-game font-medium">ERROR: {error.toUpperCase()}</span>
             </div>
           </div>
         )}
 
-        <div className="flex gap-4 pt-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className="flex-1 cute-button bg-gray-100 text-gray-700 hover:bg-gray-200 py-3 px-4 font-semibold border-2 border-gray-200"
-          >
-            <span className="mr-2">←</span>
-            Back
-          </button>
-          <button
-            type="submit"
-            disabled={loading || petsWithoutSecondParent.length === 0}
-            className="flex-1 cute-button polkadot-secondary py-3 px-4 font-bold disabled:opacity-50"
-          >
-            {loading ? (
-              <>
-                <span className="inline-block animate-spin mr-2">🔄</span>
-                Adding Parent...
-              </>
-            ) : (
-              <>
-                <span className="mr-2">👥</span>
-                Add Co-Parent
-              </>
-            )}
-          </button>
-        </div>
+            <div className="flex gap-4 pt-6">
+              <button
+                type="button"
+                onClick={onBack}
+                className="flex-1 retro-button btn-muted py-4 px-6 font-semibold"
+              >
+                <span className="mr-2">←</span>
+                BACK
+              </button>
+              <button
+                type="submit"
+                disabled={loading || petsWithoutSecondParent.length === 0}
+                className="flex-1 retro-button btn-secondary py-4 px-6 font-bold disabled:opacity-50"
+              >
+                {loading ? (
+                  <>
+                    <span className="inline-block animate-glitch mr-2">ADDG</span>
+                    ADDING PARENT...
+                  </>
+                ) : (
+                  <>
+                    ADD CO-PARENT
+                  </>
+                )}
+              </button>
+            </div>
+            
+            <div className="text-center mt-6">
+              <p className="text-sm text-muted font-game">
+                CO-PARENTS CAN FEED, LOVE, AND CARE FOR PETS TOGETHER
+              </p>
+            </div>
       </form>
+    </div>
     </div>
   );
 }
