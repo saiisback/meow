@@ -1,0 +1,13 @@
+{
+  "name": "dotmeow-co-parent-game",
+  "version": "1.0.0",
+  "description": "Co-parent game on Moonbeam network",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": ["moonbeam", "polkadot", "nft", "game", "ethereum"],
+  "author": "",
+  "license": "MIT"
+}
+

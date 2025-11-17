@@ -1,0 +1,15 @@
+node_modules
+.env
+.DS_Store
+*.log
+dist
+build
+.next
+.cache
+artifacts
+typechain-types
+deployments
+*.pem
+
+# Keep .env.local for development but exclude from git
+frontend/.env.local
